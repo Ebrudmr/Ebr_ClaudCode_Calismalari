@@ -31,3 +31,7 @@ There is no test suite, linter, or build step. To check a change, run the agent 
 ## Report workflow
 
 `.github/workflows/gunluk-rapor.yml` (named "Rapor oluştur") runs only when started manually (`workflow_dispatch`; there is no schedule — the user removed the daily run, so don't add one back unless asked). It runs `python agent.py` with `TZ: Europe/Istanbul` so "today" is the Turkish date, and commits `rapor.md` as `github-actions[bot]` only if it changed. Pull before pushing to `main` after a run.
+
+## `spinning-ajan/`
+
+A separate, unrelated mini-project: a Playwright script that sends an Instagram DM ("spinning +1") every Monday at 10:00, scheduled by the user's own computer (cron / Task Scheduler). It is the one place that uses a third-party package (`playwright`); the stdlib-only rule above applies to the notes agent, not to this folder. Never commit `spinning-ajan/ig_profil/` (the logged-in browser session).
