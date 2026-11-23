@@ -34,4 +34,4 @@ There is no test suite, linter, or build step. To check a change, run the agent 
 
 ## `spinning-ajan/`
 
-A separate, unrelated mini-project: a Playwright script that sends an Instagram DM ("spinning +1") every Monday at 10:00, scheduled by the user's own computer (cron / Task Scheduler). It is the one place that uses a third-party package (`playwright`); the stdlib-only rule above applies to the notes agent, not to this folder. Never commit `spinning-ajan/ig_profil/` (the logged-in browser session).
+A separate, unrelated mini-project: a Playwright script that sends an Instagram DM ("spinning +1"). It is meant to run every Monday at 10:00, but nothing in this repo schedules it: the user has to set that up on their own computer (cron / Task Scheduler, see `spinning-ajan/README.md`). Don't add a GitHub Actions schedule for it; the script needs the user's logged-in browser session, which lives only on their machine. It is the one place that uses a third-party package (`playwright`); the stdlib-only rule above applies to the notes agent, not to this folder. Never commit `spinning-ajan/ig_profil/` (the logged-in browser session).
